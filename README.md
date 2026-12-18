@@ -1,55 +1,55 @@
 # LEGv8 Processor
 
+goals
+
+1. basic instructions
+2. pipelinning and hazard detections
+3. forwarding
+4. branch prediction
+5. rest of instruction
+
 
 Instruction Set
 
-|Instruction|Type|Description|
-|-----------|----|-----------|
-|ADD        |R   |           |
-|ADDS       |R   |           |
-|ADDI       |I   |           |
-|ADDIS      |I   |           |
-|SUB        |R   |           |
-|SUBS       |R   |           |
-|SUBI       |I   |           |
-|SUBIS      |I   |           |
-|AND        |R   |           |
-|ANDS       |R   |           |
-|ANDI       |I   |           |
-|ANDIS      |I   |           |
-|ORR        |R   |           |
-|ORRI       |I   |           |
-|EOR        |R   |           |
-|EORI       |I   |           |
-|LSL        |R   |           |
-|LSR        |R   |           |
-|LDUR       |D   |           |
-|LDURB      |D   |           |
-|LDURH      |D   |           |
-|LDURW      |D   |           |//Maybe not
-|LDURSW     |D   |           |
-|LDXR       |D   |           |
-|STUR       |D   |           |
-|STURB      |D   |           |
-|STURH      |D   |           |
-|STURW      |D   |           |
-|STXR       |D   |           |
-|B          |B   |           |
-|BL         |B   |           |
-|BR         |B   |           |
-|B.cond     |CB  |           |
-|CBNZ       |CB  |           |
-|CBZ        |CB  |           |
-|MOVK       |IM  |           |
-|MOVZ       |IM  |           |
-
-
-
-
-
-
-
-
+|Instruction|Type|Description                            |opcode        |phase|
+|-----------|----|---------------------------------------|--------------|-----|
+|ADD        |R   |add 2 regs                             |11 10001011000|1    |
+|ADDS       |R   |add 2 regs & set flags                 |11 10101011000|2    |
+|ADDI       |I   |add reg & immediate                    |10 1001000100 |1    |
+|ADDIS      |I   |add reg & immediate & set flags        |10 1011000100 |2    |
+|SUB        |R   |subtract 2 regs                        |11 11001011000|1    |
+|SUBS       |R   |subtract 2 regs  & set flags           |11 11101011000|2    |
+|SUBI       |I   |subtract reg & immediate               |10 1101000100 |1    |
+|SUBIS      |I   |subtract reg & immediate & set flags   |10 1111000100 |2    |
+|AND        |R   |bitwise AND 2 regs                     |11 10001010000|1    |
+|ANDS       |R   |bitwise AND 2 regs & set flags         |11 11101010000|2    |
+|ANDI       |I   |bitwise AND reg & immediate            |10 1001001000 |1    |
+|ANDIS      |I   |bitwise AND reg & immediate & set flags|10 1111001000 |2    |
+|ORR        |R   |bitwise OR 2 regs                      |11 10101010000|1    |
+|ORRI       |I   |bitwise OR reg & immediate             |10 1011001000 |1    |
+|EOR        |R   |exclusive OR 2 regs                    |11 11001010000|1    |
+|EORI       |I   |exclusive OR reg & immediate           |10 1101001000 |1    |
+|LSL        |R   |logical shift left                     |11 11010011011|1    |
+|LSR        |R   |logical shift right                    |11 11010011010|1    |
+|LDUR       |D   |load unscaled double word              |11 11111000010|1    |
+|LDURB      |D   |load unscaled byte                     |11 00111000010|     |
+|LDURH      |D   |load unscaled half word                |11 01111000010|     |
+|LDURW      |D   |            //Maybe not                |              |     |
+|LDURSW     |D   |load unscaled signed word              |11 10111000100|     |
+|LDXR       |D   |load exclusive double word             |11 11001000010|     |
+|STUR       |D   |store unscaled reg                     |11 11111000000|1    |
+|STURB      |D   |store unscaled byte                    |11 00111000000|     |
+|STURH      |D   |store unscaled half word               |11 01111000000|     |
+|STURW      |D   |store unscaled word                    |11 10111000000|     |
+|STXR       |D   |store exclusive double word            |11 11001000000|     |
+|B          |B   |branch                                 |06 000101     |1    |
+|BL         |B   |branch with link                       |06 100101     |2    |
+|BR         |B   |branch to register                     |11 11010110000|2    |
+|B.cond     |CB  |conditional branch                     |08 01010100   |2    |
+|CBNZ       |CB  |conditional branch if not zero         |08 10110101   |1    |
+|CBZ        |CB  |conditional branch if zero             |08 10110100   |1    |
+|MOVK       |IM  |move wide with keep                    |09 111100101  |2    |
+|MOVZ       |IM  |move wide with zero                    |09 110100101  |1    |
 
 
 
@@ -68,3 +68,6 @@ Instruction Formats
 |--|
 |IW|
 |--|
+
+
+
