@@ -95,3 +95,35 @@ IM
 |--------------------------|-----|-----------------------------------------------|--------------|
 |31                      23|22 21|20                                           05|04          00|
 
+
+## Modules
+
+### Single Cycle
+
+01. instructionMem
+02. registerFile
+03. immediateExtend
+04. controlUnit
+05. alu
+06. dataMem
+07. flagRegister
+08. branchLogic 
+09. nextPC
+10. singleCycleProc
+
+### Pipelined
+
+
+11. IF_ID
+12. ID_EX
+13. EX_MEM
+14. MEM_WB
+15. fetchStage
+16. decodeStage
+17. executeStage
+18. memStage
+19. writebackStage
+20. branchPredict
+21. hazardDetect
+22. forward
+23. pipelinedProc
