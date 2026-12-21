@@ -44,7 +44,7 @@
 |STXR       |D   |store exclusive double word            |11 11001000000|     |
 |B          |B   |branch                                 |06 000101     |1    |
 |BL         |B   |branch with link                       |06 100101     |2    |
-|BR         |B   |branch to register                     |11 11010110000|2    |
+|BR         |R   |branch to register                     |11 11010110000|2    |
 |B.cond     |CB  |conditional branch                     |08 01010100   |2    |
 |CBNZ       |CB  |conditional branch if not zero         |08 10110101   |1    |
 |CBZ        |CB  |conditional branch if zero             |08 10110100   |1    |

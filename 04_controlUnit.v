@@ -11,13 +11,8 @@ module controlUnit (
     output          memRead,
     output          memWrite,
     output          memToReg,
-    output [ :0]    condBranch,
-    output          uncondBranch,
+    output [ :0]    branchOp,
     output          regWrite,
-
-    output          blmux
-    output          brmux
-    output
 
 
     input   [31:0]  instruction

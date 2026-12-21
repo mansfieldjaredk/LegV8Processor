@@ -9,8 +9,8 @@ module regFile (
     input   [4:0]   regA, 
     input   [4:0]   regB,
     input   [4:0]   regW, 
-    input           registerWrite
-    input           clk,
+    input           registerWrite,
+    input           clk
     ); 
 
 
