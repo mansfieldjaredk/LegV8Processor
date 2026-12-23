@@ -5,11 +5,10 @@
 module controlUnit (
     output [ :0]    aluOp,
     output [ :0]    signOp,
-    output          reg2Loc,
+    output [ :0]    regRouteOp
     output          aluSrc,
     output          setFlags,
-    output          memRead,
-    output          memWrite,
+    output [ :0]    memOp,
     output          memToReg,
     output [ :0]    branchOp,
     output          regWrite,
