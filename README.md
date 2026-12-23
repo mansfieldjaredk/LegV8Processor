@@ -11,45 +11,73 @@
 
 ## Instruction Set
 
-|Instruction|Type|Description                            |opcode        |phase|notes   |operateion             |assembly
-|-----------|----|---------------------------------------|--------------|-----|--------|-----------------------|--------------
-|ADD        |R   |add 2 regs                             |11 10001011000|1    |        |R[RW]=R[RB]+R[RA]      |ADD RW, RA, RB
-|ADDS       |R   |add 2 regs & set flags                 |11 10101011000|2    |        |                       |ADDS RW, RA, RB
-|ADDI       |I   |add reg & immediate                    |10 1001000100 |1    |        |R[RW]=R[RA]+I_imm      |ADD RW, RA, #imm
-|ADDIS      |I   |add reg & immediate & set flags        |10 1011000100 |2    |        |                       |
-|SUB        |R   |subtract 2 regs                        |11 11001011000|1    |        |                       |SUB RW, RA, RB
-|SUBS       |R   |subtract 2 regs  & set flags           |11 11101011000|2    |        |                       |
-|SUBI       |I   |subtract reg & immediate               |10 1101000100 |1    |        |                       |
-|SUBIS      |I   |subtract reg & immediate & set flags   |10 1111000100 |2    |        |                       |
-|AND        |R   |bitwise AND 2 regs                     |11 10001010000|1    |        |&                      |AND RW, RA, RB
-|ANDS       |R   |bitwise AND 2 regs & set flags         |11 11101010000|2    |        |                       |
-|ANDI       |I   |bitwise AND reg & immediate            |10 1001001000 |1    |        |                       |
-|ANDIS      |I   |bitwise AND reg & immediate & set flags|10 1111001000 |2    |        |                       |
-|ORR        |R   |bitwise OR 2 regs                      |11 10101010000|1    |        | \|                     |ORR RW, RA, RB
-|ORRI       |I   |bitwise OR reg & immediate             |10 1011001000 |1    |        |                       |
-|EOR        |R   |exclusive OR 2 regs                    |11 11001010000|1    |        |^                      |EOR RW, RA, RB
-|EORI       |I   |exclusive OR reg & immediate           |10 1101001000 |1    |        |                       |
-|LSL        |R   |logical shift left                     |11 11010011011|1    |        |R[RW]=R[RA]<<shamt     |LSL RW, RA, #shamt
-|LSR        |R   |logical shift right                    |11 11010011010|1    |        |R[RW]=R[RA]>>shamt     |LSR RW, RA, #shamt
-|LDUR       |D   |load unscaled double word              |11 11111000010|1    |        |R[RW]=M[R[RA]+D_imm]   |LDUR RW, [RA, #D_imm]
-|LDURB      |D   |load unscaled byte                     |11 00111000010|     |        |                       |
-|LDURH      |D   |load unscaled half word                |11 01111000010|     |        |                       |
-|LDURW      |D   |            //Maybe not                |              |     |        |                       |
-|LDURSW     |D   |load unscaled signed word              |11 10111000100|     |        |                       |
-|LDXR       |D   |load exclusive double word             |11 11001000010|     |        |                       |
-|STUR       |D   |store unscaled reg                     |11 11111000000|1    |        |M[R[RA]+D_imm]=R[RB]   |STUR RB, [RA, #D_imm]
-|STURB      |D   |store unscaled byte                    |11 00111000000|     |        |                       |
-|STURH      |D   |store unscaled half word               |11 01111000000|     |        |                       |
-|STURW      |D   |store unscaled word                    |11 10111000000|     |        |                       |
-|STXR       |D   |store exclusive double word            |11 11001000000|     |        |                       |
-|B          |B   |branch                                 |06 000101     |1    |        |                       |B #B_imm
-|BL         |B   |branch with link                       |06 100101     |2    |        |                       |BL #B_imm
-|BR         |R   |branch to register                     |11 11010110000|2    |        |                       |BR RA
-|B.cond     |CB  |conditional branch                     |08 01010100   |2    |        |                       |B.cond #CB_imm
-|CBNZ       |CB  |conditional branch if not zero         |08 10110101   |1    |        |                       |CBNZ RB, #CB_imm
-|CBZ        |CB  |conditional branch if zero             |08 10110100   |1    |        |                       |CBZ RB, #CB_imm
-|MOVK       |IM  |move wide with keep                    |09 111100101  |2    |        |                       |MOVK RW, #IM_imm, LSL #N
-|MOVZ       |IM  |move wide with zero                    |09 110100101  |1    |        |R[RW]={IM_imm<<(hw*16)}|MOVZ RW, #IM_imm, LSR #N
+|Instruction|Type|operation                   |assembly                 |notes   |
+|-----------|----|----------------------------|-------------------------|--------|
+|ADD        |R   |R[RW]=R[RA]+R[RB]           |ADD RW, RA, RB           |1       |
+|ADDI       |I   |R[RW]=R[RA]+I_imm           |ADDI RW, RA, #I_imm      |1,2     |
+|SUB        |R   |R[RW]=R[RA]-R[RB]           |SUB RW, RA, RB           |1       |
+|SUBI       |I   |R[RW]=R[RA]-I_imm           |SUBI RW, RA, #I_imm      |1,2     |
+|AND        |R   |R[RW]=R[RA]&R[RB]           |AND RW, RA, RB           |1       |
+|ANDI       |I   |R[RW]=R[RA]&I_imm           |ANDI RW, RA, #I_imm      |1,2     |
+|ORR        |R   |R[RW]=R[RA]\|R[RB]          |ORR RW, RA, RB           |        |
+|ORRI       |I   |R[RW]=R[RA]\|I_imm          |ORRI RW, RA, #I_imm      |2       |
+|EOR        |R   |R[RW]=R[RA]^R[RB]           |EOR RW, RA, RB           |        |
+|EORI       |I   |R[RW]=R[RA]^I_imm           |EORI RW, RA, #I_imm      |2       |
+|LSL        |R   |R[RW]=R[RA]<<shamt          |LSL RW, RA, #shamt       |        |
+|LSR        |R   |R[RW]=R[RA]>>shamt          |LSR RW, RA, #shamt       |        |
+|LDUR       |D   |R[RW]=M[R[RA]+D_imm]        |LDUR RW, [RA, #D_imm]    |3       |
+|STUR       |D   |M[R[RA]+D_imm]=R[RB]        |STUR RB, [RA, #D_imm]    |3       |
+|B          |B   |PC=PC+B_imm                 |B #B_imm                 |4       |
+|BL         |B   |R[30]=PC+4,PC=PC+B_imm      |BL #B_imm                |4       |
+|BR         |R   |PC=R[RA]                    |BR RA                    |        |
+|B.cond     |CB  |IF(cond==True),PC=PC+CB_imm |B.cond #CB_imm           |5       |
+|CBZ        |CB  |IF(RB==0),PC=PC+CB_imm      |CBZ RB, #CB_imm          |5       |
+|CBNZ       |CB  |IF(RB!=0),PC=PC+CB_imm      |CBNZ RB, #CB_imm         |5       |
+|MOVK       |IM  |R[RW][N+15:N]=IM_imm        |MOVK RW, #IM_imm, LSL #N |6,7     |
+|MOVZ       |IM  |R[RW]=IM_imm<<(hw*16)       |MOVZ RW, #IM_imm, LSL #N |6,7     |
+
+1. has a set flags variant
+2. I_imm = instruction[21:10] zero extended
+3. D_imm = instruction[20:12] sign extended
+4. B_imm = instruction[25:00] << 2 sign extended
+5. CB_imm = instruction[23:05] << 2 sign extended
+6. IM_imm = instruction[20:05] zero extended
+7. N = 0,16,32,48, is hw*16
+
+
+
+## Opcode table
+
+|Instruction|Type|opcode        |
+|-----------|----|--------------|
+|ADD        |R   |11 10001011000|
+|ADDS       |R   |11 10101011000|
+|ADDI       |I   |10 1001000100 |
+|ADDIS      |I   |10 1011000100 |
+|SUB        |R   |11 11001011000|
+|SUBS       |R   |11 11101011000|
+|SUBI       |I   |10 1101000100 |
+|SUBIS      |I   |10 1111000100 |
+|AND        |R   |11 10001010000|
+|ANDS       |R   |11 11101010000|
+|ANDI       |I   |10 1001001000 |
+|ANDIS      |I   |10 1111001000 |
+|ORR        |R   |11 10101010000|
+|ORRI       |I   |10 1011001000 |
+|EOR        |R   |11 11001010000|
+|EORI       |I   |10 1101001000 |
+|LSL        |R   |11 11010011011|
+|LSR        |R   |11 11010011010|
+|LDUR       |D   |11 11111000010|
+|STUR       |D   |11 11111000000|
+|B          |B   |06 000101     |
+|BL         |B   |06 100101     |
+|BR         |R   |11 11010110000|
+|B.cond     |CB  |08 01010100   |
+|CBZ        |CB  |08 10110100   |
+|CBNZ       |CB  |08 10110101   |
+|MOVK       |IM  |09 111100101  |
+|MOVZ       |IM  |09 110100101  |
 
 
 
@@ -137,17 +165,20 @@
 23. pipelinedProc
 
 
+## Contol bit tables
+
 alu control table
 
-0000|passB
-0001|add
-0010|sub
-0011|and
-0100|orr
-0101|eor
-0110|lsl
-0111|lsr
-1000|movk 
+|----|-----|
+|0000|passB|
+|0001|add  |
+|0010|sub  |
+|0011|and  |
+|0100|orr  |
+|0101|eor  |
+|0110|lsl  |
+|0111|lsr  |
+|1000|movk | 
 
 signExtend table
 
